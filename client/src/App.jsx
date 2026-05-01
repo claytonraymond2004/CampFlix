@@ -111,8 +111,8 @@ function App() {
           onUpdate={fetchLibrary}
           onPlay={(item, startOver) => {
             // For TV shows opened from DetailsModal, pass the full episode list
-            const epList = media.type === 'tv_show'
-              ? media.episodes
+            const epList = selectedMedia.type === 'tv_show'
+              ? selectedMedia.episodes
               : (item.type === 'tv' && processedTVShows.find(s => s.title === item.title)?.episodes)
               || null;
             handlePlay(item, startOver, epList);
